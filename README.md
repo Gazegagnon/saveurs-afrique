@@ -9,7 +9,7 @@ Site de recettes **d'Afrique de l'Ouest et d'Afrique centrale**, pensé comme **
 - **Apprendre** en cuisinant : contenu pédagogique, pas une plateforme multi-rubriques lourde.
 - **Montrer** un travail pro (Next.js + CMS) dans un cadre portfolio.
 
-## Périmètre actuel (MVP — niveau 1)
+## Périmètre actuel
 
 | Actif | Détail |
 |-------|--------|
@@ -44,22 +44,19 @@ Dans `infra/` :
 docker compose --env-file .env up -d
 ```
 
-Par défaut : base **`recettes`**, utilisateur **`recettes`**, port **`5432`**, conteneur **`recettes_postgres`**.
-
-> **Conserver les données déjà saisies** (sans ressaisir dans Strapi) : après avoir mis à jour `backend/.env` vers `recettes`, lancer  
-> `infra/scripts/migrate-maryberry-to-recettes.ps1` (Docker doit être démarré). Le script renomme la base PostgreSQL `maryberry` → `recettes`.
 
 ### 2) Backend (Strapi)
 
 Dans `backend/` :
 
 ```bash
-cp .env.example .env   # puis secrets + DATABASE_* = recettes
+cp .env.example .env
 npm install
 npm run develop
 ```
 
-Admin : [http://localhost:1337/admin](http://localhost:1337/admin)
+
+Panneau d'administration : port **1337** en local (URL affichée au démarrage de Strapi).
 
 ### 3) Frontend (Next.js)
 
@@ -70,16 +67,11 @@ npm install
 npm run dev
 ```
 
-Site : [http://localhost:3000](http://localhost:3000)
+
+Site : port **3000** en local.
 
 ## Documentation par module
 
 - [`backend/README.md`](backend/README.md)
 - [`web/README.md`](web/README.md)
 
-## Journal des changements majeurs
-
-| Date | Changement |
-|------|------------|
-| 2026-05-27 | Initialisation : infra PostgreSQL, Strapi 5, Next.js 16. |
-| 2026-05-28 | MVP niveau 1 : focus recettes Afrique Ouest/Centre ; base renommée `recettes` ; retrait des références tierces dans la doc. |

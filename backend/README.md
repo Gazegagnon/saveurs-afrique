@@ -7,7 +7,7 @@ CMS et API REST du site **Saveurs d'Afrique**. Expose les recettes et taxonomies
 ## Prérequis
 
 - Node.js 20+
-- PostgreSQL via `infra/` (base **`recettes`**) ou SQLite
+- PostgreSQL via `infra/`, ou SQLite pour un démarrage sans Docker
 
 ## Installation
 
@@ -16,16 +16,12 @@ cp .env.example .env
 npm install
 ```
 
-Configurer `.env` : secrets Strapi et connexion DB :
+Configurer `.env` :
 
-```env
-DATABASE_CLIENT=postgres
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=recettes
-DATABASE_USERNAME=recettes
-DATABASE_PASSWORD=recettes
-```
+- **Secrets Strapi** : générer des valeurs uniques pour toutes les clés indiquées dans `.env.example`.
+- **Base de données** : aligner les variables `DATABASE_*` sur la configuration PostgreSQL définie dans `infra/`.
+
+> Ne commitez jamais le fichier `.env`. Les exemples du dépôt servent de modèle, pas de configuration de production.
 
 ## Commandes
 
@@ -35,9 +31,9 @@ DATABASE_PASSWORD=recettes
 | `npm run start` | Production |
 | `npm run build` | Build admin |
 
-Admin : [http://localhost:1337/admin](http://localhost:1337/admin)
+Panneau d'administration : port **1337** en local.
 
-## Périmètre MVP (niveau 1)
+## Périmètre MVP 
 
 Types utilisés au quotidien :
 
@@ -52,7 +48,7 @@ Autres types (`book`, `product`, `video`, `post`, `event`, `collection`) : conse
 
 ## Bootstrap
 
-Au démarrage, le script `src/bootstrap/seed-taxonomies.ts` ajoute les catégories pays et tags « facile à apprendre » (idempotent).
+Au démarrage, le script de seed des taxonomies ajoute les catégories pays et tags « facile à apprendre » (idempotent).
 
 ## Ressources
 

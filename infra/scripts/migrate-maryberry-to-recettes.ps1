@@ -7,6 +7,24 @@
 
 $ErrorActionPreference = "Stop"
 
+function Test-DockerReady {
+    $out = docker info 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) {
+        if ($out -match "manually paused") {
+            Write-Host ""
+            Write-Host "Docker Desktop est EN PAUSE." -ForegroundColor Yellow
+            Write-Host "  1. Cliquez sur l'icone baleine (barre des taches)"
+            Write-Host "  2. Choisissez Resume / Reprendre (pas Quit)"
+            Write-Host "  3. Attendez que Docker affiche Running"
+            Write-Host "  4. Relancez : .\migrate-maryberry-to-recettes.ps1"
+            Write-Host ""
+            exit 1
+        }
+        Write-Host "Docker n'est pas disponible : $out" -ForegroundColor Red
+        exit 1
+    }
+}
+
 function Invoke-Psql {
     param(
         [string]$Container,
@@ -18,6 +36,7 @@ function Invoke-Psql {
 }
 
 Write-Host "=== Migration PostgreSQL : maryberry -> recettes ===" -ForegroundColor Cyan
+Test-DockerReady
 
 # 1) Trouver un conteneur Postgres du projet
 $candidates = @("recettes_postgres", "maryberry_postgres")

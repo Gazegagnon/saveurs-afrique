@@ -15,7 +15,6 @@ Site public **Saveurs d'Afrique** : recettes d'Afrique de l'Ouest et centrale, f
 npm install
 ```
 
-`.env.local` : `NEXT_PUBLIC_STRAPI_URL=http://127.0.0.1:1337`
 
 ## Commandes
 
@@ -25,7 +24,7 @@ npm install
 | `npm run build` | Build production |
 | `npm run start` | Serveur production |
 
-Site : [http://localhost:3000](http://localhost:3000)
+Site : port **3000** en local.
 
 ## Routes actives (MVP)
 
