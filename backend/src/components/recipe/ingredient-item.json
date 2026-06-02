@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_recipe_ingredient_items",
+  "info": {
+    "displayName": "Ingredient item",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 140
+    },
+    "quantity": {
+      "type": "decimal",
+      "required": false
+    },
+    "unit": {
+      "type": "string",
+      "required": false,
+      "maxLength": 20
+    },
+    "note": {
+      "type": "string",
+      "required": false,
+      "maxLength": 140
+    }
+  }
+}

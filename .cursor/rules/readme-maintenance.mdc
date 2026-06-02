@@ -1,0 +1,27 @@
+---
+description: Maintenir le README racine à jour lors des changements majeurs du projet
+alwaysApply: true
+---
+
+# Maintenance du README racine
+
+Le fichier `README.md` à la racine est la source de vérité pour comprendre et démarrer le projet.
+
+## Quand mettre à jour
+
+Mettre à jour `README.md` (et ajouter une ligne au **Journal des changements majeurs**) lorsque :
+
+- un nouveau module, service ou dossier racine est ajouté ;
+- les étapes de démarrage local changent (prérequis, commandes, ports, variables d'environnement) ;
+- la stack technique évolue (framework, base de données, outil d'infra) ;
+- l'architecture ou les types de contenu Strapi changent de façon notable ;
+- le déploiement ou la configuration d'environnement est modifié.
+
+Ne pas documenter les petits correctifs, refactors internes ou changements sans impact sur le setup ou l'architecture.
+
+## Comment mettre à jour
+
+- Garder le README concis, en français, orienté démarrage rapide.
+- Refléter l'état réel du dépôt (pas de sections « à venir » si le code existe déjà).
+- Laisser les détails spécifiques dans les README des sous-modules (`backend/`, `web/`).
+- Après une modification majeure livrée dans la même session, proposer ou appliquer la mise à jour du README sans attendre une demande explicite.

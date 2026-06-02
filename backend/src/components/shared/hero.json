@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_shared_heroes",
+  "info": {
+    "displayName": "Hero",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "subtitle": {
+      "type": "string",
+      "required": false,
+      "maxLength": 160
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "ctaLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    },
+    "ctaUrl": {
+      "type": "string",
+      "required": true,
+      "maxLength": 300
+    }
+  }
+}

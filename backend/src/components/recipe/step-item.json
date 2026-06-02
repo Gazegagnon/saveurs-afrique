@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_recipe_step_items",
+  "info": {
+    "displayName": "Step item",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "richtext",
+      "required": true
+    },
+    "timerMin": {
+      "type": "integer",
+      "required": false,
+      "min": 0
+    }
+  }
+}

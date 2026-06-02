@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "contact_messages",
+  "info": {
+    "singularName": "contact-message",
+    "pluralName": "contact-messages",
+    "displayName": "Contact message",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "email": {
+      "type": "email",
+      "required": true,
+      "maxLength": 254
+    },
+    "subject": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "message": {
+      "type": "text",
+      "required": true,
+      "maxLength": 5000
+    },
+    "consent": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
+    "sourceUrl": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["new", "in_progress", "closed", "spam"],
+      "default": "new",
+      "required": true
+    },
+    "ipHash": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "userAgent": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "submittedAt": {
+      "type": "datetime"
+    }
+  }
+}
+

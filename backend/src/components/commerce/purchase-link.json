@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_commerce_purchase_links",
+  "info": {
+    "displayName": "Purchase link",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "url": {
+      "type": "string",
+      "required": true,
+      "maxLength": 500
+    },
+    "country": {
+      "type": "string",
+      "required": false,
+      "maxLength": 2
+    }
+  }
+}
